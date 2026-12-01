@@ -8,9 +8,10 @@ OPERATIONS = {
     "/": divide,
 }
 
-
 def main():
+    print("=======================")
     print("=== 사칙연산 계산기 ===")
+    print("=======================")
     print("종료하려면 첫 번째 숫자 자리에 q를 입력하세요.\n")
 
     while True:
