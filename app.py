@@ -43,9 +43,15 @@ def home():
     </head>
     <body>
         <main>
-            <h1>SAMVERSECORE</h1>
-            <p>AI & Technology Platform</p>
-            <p>Coming Soon</p>
+            <div>
+                <h1>SAMVERSECORE</h1>
+            </div>
+            <div>
+                <p>AI & Technology Platform</p>
+            </div>
+            <div>
+                <p>Coming Soon</p>
+            </div>
         </main>
     </body>
     </html>
