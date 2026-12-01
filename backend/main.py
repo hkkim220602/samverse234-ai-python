@@ -1,28 +1,38 @@
 
-print("=======================")
-print("=== 사칙연산 계산기 ===")
-print("=======================")
-print("종료하려면 q를 입력하세요.")
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pathlib import Path
 
-while True:
+app = FastAPI()
 
-    first = input("첫 번째 숫자: ")
+# HTML 파일 경로
+BASE_DIR = Path(__file__).resolve().parent
 
-    # 프로그램 종료
-    if first == "q":
-        print("계산기를 종료합니다.")
-        break
 
-    op = input("연산자 (+, -, *, /): ")
-    second = input("두 번째 숫자: ")
+# HTML 화면 출력
+@app.get("/")
+def index():
+    return FileResponse(BASE_DIR / "index.html")
+
+
+# 계산 API
+@app.post("/calculate")
+def calculate(data: dict):
+
+    # 입력값 가져오기
+    first = data.get("first")
+    second = data.get("second")
+    op = data.get("op")
 
     # 입력값을 숫자로 변환
     try:
         a = float(first)
         b = float(second)
-    except ValueError:
-        print("숫자를 입력해주세요.")
-        continue
+
+    except (ValueError, TypeError):
+        return {
+            "error": "숫자를 입력해주세요."
+        }
 
     # 더하기
     if op == "+":
@@ -38,17 +48,22 @@ while True:
 
     # 나누기
     elif op == "/":
+
         if b == 0:
-            print("0으로 나눌 수 없습니다.")
-            continue
+            return {
+                "error": "0으로 나눌 수 없습니다."
+            }
 
         result = a / b
 
     # 잘못된 연산자
     else:
-        print("잘못된 연산자입니다.")
-        continue
+        return {
+            "error": "잘못된 연산자입니다."
+        }
 
-    # 결과 출력
-    print(f"결과: {a} {op} {b} = {result}")
-    print()
+    # 계산 결과 반환
+    return {
+        "result": result,
+        "message": f"{a} {op} {b} = {result}"
+    }
